@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1" >
+    <title>Проекты — Максим Бондаренко</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+    <link       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./styles.css"><style>*,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      figure,
+      blockquote {
+        margin: 0;
+        padding: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      img,
+      video,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      :root {
+        --color-bg: #111514;
+        --color-text: #f0f7f4;
+        --color-accent: #6fecb8;
+        --color-surface: #19201e;
+        --color-border: #33413c;
+        --color-muted: #a8b9b2;
+        --space-xs: 0.5rem;
+        --space-sm: 0.75rem;
+        --space-md: 1.25rem;
+        --space-lg: 2rem;
+        --space-xl: clamp(3.5rem, 9vw, 7rem);
+        --radius: 1rem;
+        --font-body: "Inter", sans-serif;
+        --font-heading: "Inter", sans-serif;
+        --z-header: 10;
+      }
+      html,
+      body {
+        width: 100%;
+        min-height: 100vh;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        overflow-x: hidden;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font: 16px/1.6 var(--font-body);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 4px;
+      }
+      .container {
+        width: 100%;
+        max-width: 1180px;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 5vw, 2rem);
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: var(--z-header);
+        border-bottom: 1px solid var(--color-border);
+        background: rgba(17, 21, 20, 0.95);
+        backdrop-filter: blur(12px);
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 4.5rem;
+      }
+      .logo {
+        color: var(--color-accent);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      .nav {
+        display: none;
+        gap: var(--space-lg);
+        color: var(--color-muted);
+        font-size: 0.9rem;
+      }
+      .nav a:hover,
+      .nav a[aria-current="page"],
+      .mobile-nav a:hover {
+        color: var(--color-accent);
+      }
+      .menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--color-text);
+        cursor: pointer;
+      }
+      .menu-button svg {
+        width: 20px;
+        height: 20px;
+      }
+      .mobile-nav {
+        display: grid;
+        gap: 0.25rem;
+        padding: 0 1rem 1rem;
+      }
+      .mobile-nav[hidden] {
+        display: none;
+      }
+      .mobile-nav a {
+        padding: 0.7rem 0;
+        color: var(--color-muted);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .hero {
+        padding-block: var(--space-xl);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .eyebrow {
+        margin-bottom: var(--space-md);
+        color: var(--color-accent);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-heading);
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+      }
+      h1 {
+        max-width: 850px;
+        font-size: clamp(2.7rem, 9vw, 5.7rem);
+      }
+      h1 span {
+        color: var(--color-accent);
+      }
+      .hero-copy {
+        max-width: 620px;
+        margin-top: var(--space-lg);
+        color: var(--color-muted);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+      }
+      section {
+        padding-block: var(--space-xl);
+      }
+      .section-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: var(--space-md);
+        margin-bottom: var(--space-lg);
+      }
+      h2 {
+        font-size: clamp(2rem, 5vw, 3.4rem);
+      }
+      .section-intro {
+        max-width: 55ch;
+        color: var(--color-muted);
+      }
+      .projects {
+        display: grid;
+        gap: var(--space-md);
+      }
+      .project {
+        display: grid;
+        gap: var(--space-lg);
+        padding: var(--space-lg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        transition:
+          border-color 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .project:hover {
+        border-color: var(--color-accent);
+        transform: translateY(-3px);
+        box-shadow: 0 0 28px rgba(111, 236, 184, 0.08);
+      }
+      .project-top {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: var(--space-md);
+      }
+      .project-number,
+      .project-year {
+        color: var(--color-accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .project h3 {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+      }
+      .project p {
+        color: var(--color-muted);
+      }
+      .project-meta {
+        display: grid;
+        gap: var(--space-sm);
+        padding-top: var(--space-md);
+        border-top: 1px solid var(--color-border);
+      }
+      .meta-label {
+        display: block;
+        margin-bottom: 0.15rem;
+        color: var(--color-accent);
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .project-result {
+        color: var(--color-text) !important;
+      }
+      .project-result strong {
+        color: var(--color-accent);
+      }
+      footer {
+        border-top: 1px solid var(--color-border);
+        padding-block: var(--space-lg);
+        color: var(--color-muted);
+        font-size: 0.82rem;
+      }
+      .footer-grid {
+        display: grid;
+        gap: var(--space-sm);
+      }
+      .footer-grid strong {
+        color: var(--color-text);
+        font-weight: 500;
+      }
+      @media (min-width: 700px) {
+        .nav {
+          display: flex;
+        }
+        .menu-button {
+          display: none;
+        }
+        .project {
+          grid-template-columns: minmax(0, 1fr) minmax(260px, 0.7fr);
+          align-items: start;
+          padding: var(--space-lg) var(--space-xl);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }</style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="./index.html" aria-label="Максим Бондаренко, главная">МБ.</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="./index.html#about">Обо мне</a><a href="./index.html#experience">Опыт</a><a href="./projects.html">Проекты</a><a href="./contacts.html" aria-current="page">Контакты</a>
+        </nav>
+        <button           class="menu-button"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg             viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Мобильная навигация" hidden></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Избранные проекты</p>
+          <h1>Визуальные решения для <span>реального бизнеса</span></h1>
+          <p class="hero-copy">
+            Инфографика, логотипы и рекламные материалы, которые помогают локальным компаниям
+            выглядеть убедительно и привлекать больше целевых клиентов.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">2025—2026</p>
+              <h2>Задача превращается в результат</h2>
+            </div>
+            <p class="section-intro">
+              Каждый проект начинался с практической цели: привлечь клиентов, повысить конверсию или
+              сформировать узнаваемый образ компании.
+            </p>
+          </div>
+          <div class="projects">
+            <article class="project">
+              <div>
+                <div class="project-top">
+                  <span class="project-number">01</span><span class="project-year">2026</span>
+                </div>
+                <h3>Мануальный терапевт</h3>
+                <div class="project-meta">
+                  <p>
+                    <span class="meta-label">Заказчик</span>Владелец небольшого бизнеса в сфере
+                    массажа и создания ортопедических стелек.
+                  </p>
+                  <p>
+                    <span class="meta-label">Задача</span>Создание картинок с инфографикой для
+                    объявлений в социальных сетях и на интернет-площадках.
+                  </p>
+                </div>
+              </div>
+              <p class="project-result">
+                <span class="meta-label">Результат</span>Удалось добиться
+                <strong>постоянного потока клиентов</strong> благодаря регулярно сменяющимся
+                объявлениям.
+              </p>
+            </article>
+            <article class="project">
+              <div>
+                <div class="project-top">
+                  <span class="project-number">02</span><span class="project-year">2026</span>
+                </div>
+                <h3>Производство ортопедических стелек</h3>
+                <div class="project-meta">
+                  <p>
+                    <span class="meta-label">Заказчик</span>Владелец небольшого бизнеса в сфере
+                    массажа и изготовления ортопедических стелек.
+                  </p>
+                  <p>
+                    <span class="meta-label">Задача</span>Создание инфографики для размещения в
+                    социальных сетях и на интернет-площадках.
+                  </p>
+                </div>
+              </div>
+              <p class="project-result">
+                <span class="meta-label">Результат</span>Обновлённые материалы помогли
+                <strong>поднять конверсию объявлений</strong>.
+              </p>
+            </article>
+            <article class="project">
+              <div>
+                <div class="project-top">
+                  <span class="project-number">03</span><span class="project-year">2025</span>
+                </div>
+                <h3>Частная бригада по ремонту дорог</h3>
+                <div class="project-meta">
+                  <p>
+                    <span class="meta-label">Заказчик</span>Частная бригада по ремонту и укладке
+                    асфальта.
+                  </p>
+                  <p>
+                    <span class="meta-label">Задача</span>Создание инфографики и логотипа для
+                    объявлений в социальных сетях и на интернет-площадках.
+                  </p>
+                </div>
+              </div>
+              <p class="project-result">
+                <span class="meta-label">Результат</span>Оформлена карточка услуги на Avito и создан
+                логотип для <strong>идентификации и образа компании</strong>.
+              </p>
+            </article>
+            <article class="project">
+              <div>
+                <div class="project-top">
+                  <span class="project-number">04</span><span class="project-year">2025</span>
+                </div>
+                <h3>Компания по ремонту</h3>
+                <div class="project-meta">
+                  <p>
+                    <span class="meta-label">Заказчик</span>Владелец ИП в сфере ремонта газового
+                    оборудования и ремонта домов.
+                  </p>
+                  <p>
+                    <span class="meta-label">Задача</span>Создание инфографики и логотипов для
+                    объявлений в социальных сетях и на интернет-площадках.
+                  </p>
+                </div>
+              </div>
+              <p class="project-result">
+                <span class="meta-label">Результат</span>Рекламные материалы сформировали образ
+                ремонтных бригад, повысили <strong>целевые переходы и узнаваемость</strong> компании
+                в районе.
+              </p>
+            </article>
+            <article class="project">
+              <div>
+                <div class="project-top">
+                  <span class="project-number">05</span><span class="project-year">2025</span>
+                </div>
+                <h3>Возведение домов</h3>
+                <div class="project-meta">
+                  <p>
+                    <span class="meta-label">Заказчик</span>Владелец ИП в сфере строительства
+                    частных домов.
+                  </p>
+                  <p>
+                    <span class="meta-label">Задача</span>Создание инфографики и логотипа для
+                    размещения в социальных сетях и на интернет-площадках.
+                  </p>
+                </div>
+              </div>
+              <p class="project-result">
+                <span class="meta-label">Результат</span>Созданы материалы, которые помогли
+                <strong>подогреть интерес к сфере</strong> перед началом строительного сезона.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container footer-grid">
+        <p><strong>Максим Бондаренко</strong><br>Портфолио дизайнера</p>
+        <p><strong>Направление</strong><br>Веб-дизайн · айдентика · 3D</p>
+        <p>
+          <strong>Связь</strong><br><a href="mailto:maksimbbondareko@yandex.ru"
+            >maksimbbondareko@yandex.ru</a>
+        </p>
+      </div>
+    </footer>
+    <script src="./app.js"></script><script>const button = document.querySelector(".menu-button"),
+        mobile = document.querySelector("#mobile-nav"),
+        nav = document.querySelector(".nav");
+      if (button && mobile && nav) {
+        mobile.innerHTML = nav.innerHTML;
+        button.addEventListener("click", () => {
+          const open = button.getAttribute("aria-expanded") === "true";
+          button.setAttribute("aria-expanded", String(!open));
+          mobile.hidden = open;
+          button.setAttribute("aria-label", open ? "Открыть меню" : "Закрыть меню");
+        });
+        mobile.querySelectorAll("a").forEach((link) =>
+          link.addEventListener("click", () => {
+            mobile.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+            button.setAttribute("aria-label", "Открыть меню");
+          }),
+        );
+      }</script>
+  </body>
+</html>

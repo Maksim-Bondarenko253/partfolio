@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1" >
+    <title>Компания по ремонту — проект — Максим Бондаренко</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css"><style>
+      .case-page-intro {
+        padding-block: var(--space-xl) var(--space-lg);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .case-page-intro h1 {
+        font-size: clamp(2.2rem, 7vw, 4rem);
+      }
+      .case-page-intro h1 span {
+        color: var(--color-accent);
+      }
+      .case-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm) var(--space-lg);
+        margin-top: var(--space-md);
+        color: var(--color-accent);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .case-lead {
+        max-width: 62ch;
+        margin-top: var(--space-md);
+        color: var(--color-muted);
+        font-size: 1.05rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-top: var(--space-lg);
+        color: var(--color-accent);
+        font-weight: 500;
+      }
+      .back-link:hover {
+        text-decoration: underline;
+      }
+      .case-body {
+        padding-block: var(--space-lg);
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-md);
+      }
+      .detail {
+        padding: var(--space-md);
+        border: 1px solid var(--color-border);
+        border-radius: 0.7rem;
+        background: var(--color-surface);
+      }
+      .detail strong {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--color-accent);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .detail p {
+        max-width: 65ch;
+        color: var(--color-muted);
+      }
+      .case-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: var(--space-sm);
+        margin-top: var(--space-lg);
+      }
+      .case-gallery img {
+        width: 100%;
+        border-radius: var(--radius);
+        border: 1px solid var(--color-border);
+        background: var(--color-surface);
+        cursor: zoom-in;
+      }
+      .case-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        margin-top: var(--space-lg);
+        padding-block: var(--space-lg);
+        border-top: 1px solid var(--color-border);
+      }
+      .case-nav a {
+        color: var(--color-accent);
+        font-weight: 500;
+      }
+      .case-nav a:hover {
+        text-decoration: underline;
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(17, 21, 20, 0.92);
+      }
+      .lightbox.open {
+        display: flex;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 85vh;
+        border-radius: var(--radius);
+      }
+      .lightbox button {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        background: rgba(25, 32, 30, 0.9);
+        color: var(--color-text);
+        font-size: 1.6rem;
+        cursor: pointer;
+      }
+      .lb-close {
+        top: 1rem;
+        right: 1rem;
+      }
+      .lb-prev {
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .lb-next {
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      @media (max-width: 700px) {
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="./index.html" aria-label="Максим Бондаренко, главная">МБ.</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="./index.html#about">Обо мне</a><a href="./index.html#experience">Опыт</a><a
+            href="./projects.html"
+            aria-current="page"
+            >Проекты</a
+          ><a href="./contacts.html">Контакты</a>
+        </nav>
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Мобильная навигация" hidden></nav>
+    </header>
+
+    <main>
+      <section class="case-page-intro">
+        <div class="container reveal">
+          <p class="eyebrow">Кейс</p>
+          <h1>Компания по ремонту<span>.</span></h1>
+          <p class="case-meta"><span>2025</span><span>Айдентика · реклама</span></p>
+          <p class="case-lead">Рекламная система для ремонта газового оборудования и домов.</p>
+          <a class="back-link" href="./projects.html">← Все проекты</a>
+        </div>
+      </section>
+      <section class="case-body">
+        <div class="container">
+          <div class="detail-grid">
+            <div class="detail">
+              <strong>Заказчик</strong>
+              <p>Владелец ИП в сфере ремонта газового оборудования и ремонта домов.</p>
+            </div>
+            <div class="detail">
+              <strong>Задача</strong>
+              <p>Создать изображения с инфографикой и логотипы для объявлений в социальных сетях и на интернет-площадках.</p>
+            </div>
+            <div class="detail">
+              <strong>Результат</strong>
+              <p>Созданы рекламные материалы для образов ремонтных бригад. Это повысило количество целевых переходов и узнаваемость компании в районе.</p>
+            </div>
+          </div>
+          <div class="case-gallery">
+                <img src="r1.jpg" alt="Проект «Компания по ремонту» — изображение 1" loading="lazy">
+                <img src="r2.jpg" alt="Проект «Компания по ремонту» — изображение 2" loading="lazy">
+                <img src="r3.jpg" alt="Проект «Компания по ремонту» — изображение 3" loading="lazy">
+                <img src="r4.jpg" alt="Проект «Компания по ремонту» — изображение 4" loading="lazy">
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="container case-nav">
+          <a href="case-dorogi.html">← Частная бригада по ремонту дорог</a>
+          <a href="./projects.html">Все проекты</a>
+          <a href="case-doma.html">Возведение домов →</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container footer-grid">
+        <p><strong>Максим Бондаренко</strong><br>Портфолио дизайнера</p>
+        <p><strong>Направление</strong><br>Веб-дизайн · айдентика · 3D</p>
+        <p>
+          <strong>Связь</strong><br><a href="mailto:maksimbbondareko@yandex.ru"
+            >maksimbbondareko@yandex.ru</a
+          >
+        </p>
+      </div>
+    </footer>
+    <script src="./app.js"></script>
+    <script>
+      const lightbox = document.createElement("div");
+      lightbox.className = "lightbox";
+      lightbox.innerHTML =
+        '<button class="lb-close" aria-label="Закрыть">×</button>' +
+        '<button class="lb-prev" aria-label="Предыдущая">‹</button>' +
+        '<img src="" alt="Просмотр изображения">' +
+        '<button class="lb-next" aria-label="Следующая">›</button>';
+      document.body.appendChild(lightbox);
+      const lbImg = lightbox.querySelector("img");
+      let current = 0;
+      let gallery = [];
+      const show = (i) => {
+        current = (i + gallery.length) % gallery.length;
+        lbImg.src = gallery[current].src;
+      };
+      document.querySelectorAll(".case-gallery").forEach((g) =>
+        g.querySelectorAll("img").forEach((img, i) =>
+          img.addEventListener("click", () => {
+            gallery = Array.from(g.querySelectorAll("img"));
+            show(i);
+            lightbox.classList.add("open");
+          })
+        )
+      );
+      lightbox.querySelector(".lb-close").addEventListener("click", () =>
+        lightbox.classList.remove("open")
+      );
+      lightbox.querySelector(".lb-prev").addEventListener("click", () => show(current - 1));
+      lightbox.querySelector(".lb-next").addEventListener("click", () => show(current + 1));
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") lightbox.classList.remove("open");
+        if (e.key === "ArrowLeft") show(current - 1);
+        if (e.key === "ArrowRight") show(current + 1);
+      });
+    </script>
+  </body>
+</html>

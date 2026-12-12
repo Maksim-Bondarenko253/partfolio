@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1" >
+    <title>Максим Бондаренко — портфолио дизайнера</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+    <link       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a           class="logo"
+          href="./index.html"
+          aria-label="Максим Бондаренко, главная"
+          aria-current="page"
+          >МБ.</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#about">Обо мне</a>
+          <a href="#experience">Опыт</a>
+          <a href="./projects.html">Проекты</a>
+          <a href="./contacts.html">Контакты</a>
+        </nav>
+        <button           class="menu-button"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg             viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Мобильная навигация" hidden></nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Портфолио · начинающий дизайнер</p>
+            <h1>Привет, я Максим <span>Бондаренко.</span></h1>
+            <p class="hero-copy">
+              Создаю понятные и выразительные визуальные решения для небольших бизнесов,
+              интернет-магазинов и тех, кому важно выглядеть профессионально.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="./projects.html">Смотреть кейсы</a><a class="button secondary" href="#about">Обо мне</a>
+            </div>
+          </div>
+          <div class="hero-art" data-rugpt-image-slot="homepage-hero-portrait" aria-label="Декоративная область портфолио">
+            <div class="monogram">МБ</div>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="reveal">
+        <div class="container about-grid">
+          <div>
+            <p class="eyebrow">01 / Профиль</p>
+            <h2>Дизайн, который помогает понять главное.</h2>
+          </div>
+          <div class="about-copy">
+            <p>
+              Я начинающий графический дизайнер. Теоретическая подготовка и учебные материалы
+              дополняются реальным коммерческим опытом и работой по настоящим брифам.
+            </p>
+            <p>
+              Мне интересно создавать визуальные решения, которые легко использовать каждый день: от
+              объявлений и карточек товаров до айдентики и лендингов.
+            </p>
+            <div class="availability">
+              <strong>Открыт к новым задачам</strong>Готов к проектной работе, стажировке и
+              junior-позициям.
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="experience" class="reveal">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / Путь</p>
+              <h2>Опыт, который растёт вместе с практикой</h2>
+            </div>
+            <p class="section-intro">
+              Каждый проект помогает соединять учебную базу с задачами реального бизнеса.
+            </p>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-date">Сейчас</div>
+              <div>
+                <h3>Начинающий дизайнер</h3>
+                <p>
+                  Выполняю проекты по веб-дизайну, айдентике, обработке изображений и созданию
+                  материалов для продвижения.
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-date">Практика</div>
+              <div>
+                <h3>Работа по реальным брифам</h3>
+                <p>
+                  Разбираюсь в задаче заказчика, предлагаю понятную концепцию и довожу решение до
+                  аккуратной презентации.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="reveal">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 / Инструменты</p>
+              <h2>Навыки в работе</h2>
+            </div>
+          </div>
+          <ul class="skills">
+            <li class="skill">Figma</li>
+            <li class="skill">Photoshop</li>
+            <li class="skill">Illustrator</li>
+            <li class="skill">Айдентика</li>
+            <li class="skill">Типографика</li>
+            <li class="skill">Прототипирование</li>
+          </ul>
+        </div>
+      </section>
+      <section class="reveal">
+        <div class="container project-callout">
+          <div>
+            <p class="eyebrow">04 / Кейсы</p>
+            <h2>Сначала — идеи, затем результат</h2>
+            <p>
+              В кейсах собраны рекламные материалы, инфографика и логотипы для небольших компаний в
+              сфере услуг, строительства и ремонта.
+            </p>
+          </div>
+          <a class="button" href="./projects.html">Перейти к проектам</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container footer-grid">
+        <p><strong>Максим Бондаренко</strong><br>Портфолио дизайнера</p>
+        <p><strong>Направление</strong><br>Веб-дизайн · айдентика · 3D</p>
+        <p>
+          <strong>Связь</strong><br><a href="mailto:maksimbbondareko@yandex.ru"
+            >maksimbbondareko@yandex.ru</a>
+        </p>
+      </div>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+</html>

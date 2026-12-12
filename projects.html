@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1" >
+    <title>Кейсы и проекты — Максим Бондаренко</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+    <link       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css"><style>*,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      figure {
+        margin: 0;
+        padding: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      img,
+      video,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      :root {
+        --color-bg: #111514;
+        --color-text: #f0f7f4;
+        --color-accent: #6fecb8;
+        --color-surface: #19201e;
+        --color-border: #33413c;
+        --color-muted: #a8b9b2;
+        --space-xs: 0.5rem;
+        --space-sm: 0.75rem;
+        --space-md: 1.25rem;
+        --space-lg: 2rem;
+        --space-xl: clamp(3.5rem, 9vw, 7rem);
+        --radius: 1rem;
+        --font-body: "Inter", sans-serif;
+        --font-heading: "Inter", sans-serif;
+        --z-header: 10;
+      }
+      html,
+      body {
+        width: 100%;
+        min-height: 100vh;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        overflow-x: hidden;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font: 16px/1.6 var(--font-body);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 4px;
+      }
+      .container {
+        width: 100%;
+        max-width: 1180px;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 5vw, 2rem);
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: var(--z-header);
+        border-bottom: 1px solid var(--color-border);
+        background: rgba(17, 21, 20, 0.95);
+        backdrop-filter: blur(12px);
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 4.5rem;
+      }
+      .logo {
+        color: var(--color-accent);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      .nav {
+        display: none;
+        gap: var(--space-lg);
+        color: var(--color-muted);
+        font-size: 0.9rem;
+      }
+      .nav a:hover,
+      .mobile-nav a:hover,
+      .nav a[aria-current="page"] {
+        color: var(--color-accent);
+      }
+      .menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--color-text);
+        cursor: pointer;
+      }
+      .menu-button svg {
+        width: 20px;
+        height: 20px;
+      }
+      .mobile-nav {
+        display: grid;
+        gap: 0.25rem;
+        padding: 0 1rem 1rem;
+      }
+      .mobile-nav[hidden] {
+        display: none;
+      }
+      .mobile-nav a {
+        padding: 0.7rem 0;
+        color: var(--color-muted);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .projects-intro {
+        padding-block: var(--space-xl);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .eyebrow {
+        margin-bottom: var(--space-md);
+        color: var(--color-accent);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-heading);
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+      }
+      h1 {
+        font-size: clamp(2.7rem, 10vw, 5.7rem);
+      }
+      h1 span {
+        color: var(--color-accent);
+      }
+      .projects-intro p:last-child {
+        max-width: 62ch;
+        margin-top: var(--space-lg);
+        color: var(--color-muted);
+        font-size: 1.05rem;
+      }
+      .case-list {
+        display: grid;
+        gap: var(--space-md);
+        padding-block: var(--space-xl);
+      }
+      .case {
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .case:hover,
+      .case:focus-within {
+        border-color: var(--color-accent);
+        box-shadow: 0 0 28px rgba(111, 236, 184, 0.08);
+      }
+      .case-toggle {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: var(--space-md);
+        width: 100%;
+        padding: var(--space-lg);
+        border: 0;
+        background: transparent;
+        color: var(--color-text);
+        text-align: left;
+        cursor: pointer;
+      }
+      .case-toggle:hover .case-title {
+        color: var(--color-accent);
+      }
+      .case-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm) var(--space-lg);
+        margin-bottom: var(--space-sm);
+        color: var(--color-accent);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .case-title {
+        display: block;
+        font-size: clamp(1.5rem, 4vw, 2.35rem);
+        transition: color 0.2s;
+      }
+      .case-idea {
+        display: block;
+        max-width: 70ch;
+        margin-top: var(--space-sm);
+        color: var(--color-muted);
+      }
+      .case-icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        color: var(--color-accent);
+        font-size: 1.5rem;
+        line-height: 1;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .case.is-open .case-icon {
+        transform: rotate(45deg);
+        background: var(--color-accent);
+        color: #102019;
+      }
+      .case-details {
+        display: none;
+        padding: 0 var(--space-lg) var(--space-lg);
+        border-top: 1px solid var(--color-border);
+        color: var(--color-muted);
+      }
+      .case.is-open .case-details {
+        display: block;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+        padding-top: var(--space-lg);
+      }
+      .detail {
+        padding: var(--space-md);
+        border: 1px solid var(--color-border);
+        border-radius: 0.7rem;
+        background: var(--color-bg);
+      }
+      .detail strong {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--color-accent);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .detail p {
+        max-width: 65ch;
+      }
+      .projects-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: var(--space-lg);
+        padding-block: var(--space-xl);
+        border-top: 1px solid var(--color-border);
+      }
+      .projects-footer-copy {
+        color: var(--color-muted);
+      }
+      .projects-footer-copy strong {
+        color: var(--color-text);
+        font-weight: 500;
+      }
+      .projects-footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        color: var(--color-accent);
+      }
+      footer {
+        border-top: 1px solid var(--color-border);
+        padding-block: var(--space-lg);
+        color: var(--color-muted);
+        font-size: 0.82rem;
+      }
+      .footer-grid {
+        display: grid;
+        gap: var(--space-sm);
+      }
+      .footer-grid strong {
+        color: var(--color-text);
+        font-weight: 500;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 0.6s,
+          transform 0.6s;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (min-width: 700px) {
+        .nav {
+          display: flex;
+        }
+        .menu-button {
+          display: none;
+        }
+        .footer-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .case-toggle {
+          padding: var(--space-md);
+        }
+        .case-details {
+          padding-inline: var(--space-md);
+        }
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .case-gallery {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+          gap: var(--space-sm);
+          margin-top: var(--space-md);
+        }
+        .case-gallery img {
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+          border-radius: var(--radius);
+          border: 1px solid var(--color-border);
+          background: var(--color-surface);
+        }
+      }</style>
+  </head>
+<main>
+      <section class="projects-intro">
+        <div class="container reveal">
+          <p class="eyebrow">Кейсы и проекты</p>
+          <h1>Проекты<span>.</span></h1>
+          <p>
+            Практические задачи для небольших локальных бизнесов: инфографика, рекламные материалы и
+            айдентика, которые помогают объявлениям работать заметнее.
+          </p>
+        </div>
+      </section>
+      <section aria-label="Список проектов">
+        <div class="container case-list">
+          <article class="case reveal">
+            <a class="case-toggle" href="./case-terapevt.html">
+              <span
+                ><span class="case-meta"><span>2026</span><span>Инфографика · реклама</span></span
+                ><span class="case-title">Мануальный терапевт</span><span class="case-idea"
+                  >Серия понятных рекламных креативов для специалиста по массажу и изготовлению ортопедических стелек.</span
+                ></span
+              ><span class="case-icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+          <article class="case reveal">
+            <a class="case-toggle" href="./case-stelki.html">
+              <span
+                ><span class="case-meta"><span>2026</span><span>Инфографика · конверсия</span></span
+                ><span class="case-title">Производство ортопедических стелек</span><span class="case-idea"
+                  >Наглядные рекламные материалы, объясняющие пользу и особенности индивидуальных ортопедических стелек.</span
+                ></span
+              ><span class="case-icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+          <article class="case reveal">
+            <a class="case-toggle" href="./case-dorogi.html">
+              <span
+                ><span class="case-meta"><span>2025</span><span>Логотип · инфографика</span></span
+                ><span class="case-title">Частная бригада по ремонту дорог</span><span class="case-idea"
+                  >Система визуальных материалов для услуг по ремонту и укладке асфальта.</span
+                ></span
+              ><span class="case-icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+          <article class="case reveal">
+            <a class="case-toggle" href="./case-remont.html">
+              <span
+                ><span class="case-meta"><span>2025</span><span>Айдентика · реклама</span></span
+                ><span class="case-title">Компания по ремонту</span><span class="case-idea"
+                  >Рекламная система для ремонта газового оборудования и домов.</span
+                ></span
+              ><span class="case-icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+          <article class="case reveal">
+            <a class="case-toggle" href="./case-doma.html">
+              <span
+                ><span class="case-meta"><span>2025</span><span>Логотип · инфографика</span></span
+                ><span class="case-title">Возведение домов</span><span class="case-idea"
+                  >Визуальные материалы для бизнеса по строительству частных домов перед началом сезона.</span
+                ></span
+              ><span class="case-icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </section>
+      <section>
+        <div class="container projects-footer reveal">
+          <p class="projects-footer-copy">
+            <strong>Максим Бондаренко</strong><br>Портфолио дизайнера<br>Веб-дизайн · айдентика
+            · 3D<br><a href="mailto:maksimbbondareko@yandex.ru">maksimbbondareko@yandex.ru</a>
+          </p>
+          <nav class="projects-footer-nav" aria-label="Навигация в подвале">
+            <a href="./index.html">На главную</a><a href="./contacts.html">Связаться</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container footer-grid">
+        <p><strong>Максим Бондаренко</strong><br>Портфолио дизайнера</p>
+        <p><strong>Направление</strong><br>Веб-дизайн · айдентика · 3D</p>
+        <p>
+          <strong>Связь</strong><br><a href="mailto:maksimbbondareko@yandex.ru"
+            >maksimbbondareko@yandex.ru</a
+          >
+        </p>
+      </div>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+</html>
